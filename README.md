@@ -36,7 +36,7 @@ packages:
   common: ./packages/common.yaml
 ```
 
-GitHub example (used by the files in `devices/`):
+GitHub example (for a standalone device config; the files in `devices/` use relative `!include` so they follow the ref and refresh of the package that pulls them in):
 ```yaml
 packages:
   identity: github://asucrews/esphome-configs/packages/identity.yaml@main

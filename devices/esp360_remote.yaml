@@ -1,20 +1,20 @@
 packages:
-  identity: github://asucrews/esphome-configs/packages/identity.yaml@main
-  board: github://asucrews/esphome-configs/boards/idf/esp32dev.yaml@main
-  api: github://asucrews/esphome-configs/packages/api.yaml@main
-  api_services_remote_tx: github://asucrews/esphome-configs/packages/api_services/remote_tx.yaml@main
-  ota: github://asucrews/esphome-configs/packages/ota.yaml@main
-  wifi: github://asucrews/esphome-configs/packages/wifi.yaml@main
-  common: github://asucrews/esphome-configs/packages/common.yaml@main
-  ble_proxy: github://asucrews/esphome-configs/packages/ble_proxy.yaml@main
-  i2c_bus:  github://asucrews/esphome-configs/packages/i2c_bus_a.yaml@main
-  bh1750: github://asucrews/esphome-configs/packages/sensors/bh1750_0x23.yaml@main
-  shtcx: github://asucrews/esphome-configs/packages/sensors/shtcx_0x70.yaml@main
-  esp360_remote_rx: github://asucrews/esphome-configs/packages/esp360_remote_rx.yaml@main
-  esp360_remote_tx: github://asucrews/esphome-configs/packages/esp360_remote_tx.yaml@main
-  rf_proxy: github://asucrews/esphome-configs/packages/rf_proxy.yaml@main
-  status_led: github://asucrews/esphome-configs/packages/status_led.yaml@main
-  time: github://asucrews/esphome-configs/packages/time.yaml@main
+  identity: !include ../packages/identity.yaml
+  board: !include ../boards/idf/esp32dev.yaml
+  api: !include ../packages/api.yaml
+  api_services_remote_tx: !include ../packages/api_services/remote_tx.yaml
+  ota: !include ../packages/ota.yaml
+  wifi: !include ../packages/wifi.yaml
+  common: !include ../packages/common.yaml
+  ble_proxy: !include ../packages/ble_proxy.yaml
+  i2c_bus: !include ../packages/i2c_bus_a.yaml
+  bh1750: !include ../packages/sensors/bh1750_0x23.yaml
+  shtcx: !include ../packages/sensors/shtcx_0x70.yaml
+  esp360_remote_rx: !include ../packages/esp360_remote_rx.yaml
+  esp360_remote_tx: !include ../packages/esp360_remote_tx.yaml
+  rf_proxy: !include ../packages/rf_proxy.yaml
+  status_led: !include ../packages/status_led.yaml
+  time: !include ../packages/time.yaml
 
 # Device-specific tuning; the shared packages above stay unchanged for the
 # other devices.

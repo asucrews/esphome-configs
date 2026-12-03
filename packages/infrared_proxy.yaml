@@ -1,34 +1,4 @@
-# infrared:
-  # IR transmitter instance
-  # - platform: ir_rf_proxy
-  #   name: IR Proxy Transmitter
-  #   id: ir_proxy_tx
-  #   remote_transmitter_id: IR_TX
-  # RF receiver instance
-# - platform: ir_rf_proxy
-#   name: RF Proxy Receiver
-#   id: rf_proxy_rx
-#   remote_receiver_id: RF_RX
-#   # RF transmitter instance
-# - platform: ir_rf_proxy
-#   name: RF Proxy Transmitter
-#   id: rf_proxy_tx
-#   remote_transmitter_id: RF_TX
-#   frequency: 433
-  # IR receiver instance
-  # - platform: ir_rf_proxy
-  #   name: IR Proxy Receiver
-  #   id: ir_proxy_rx
-  #   remote_receiver_id: IR_RX
-
-# Radio Frequency platform — creates radio_frequency entities
-radio_frequency:
-  - platform: ir_rf_proxy
-    name: "RF Proxy Transmitter"
-    frequency: 433.92MHz
-    remote_transmitter_id: RF_TX
-
-  - platform: ir_rf_proxy
-    name: "RF Proxy Receiver"
-    frequency: 433.92MHz
-    remote_receiver_id: RF_RX
+# Renamed to rf_proxy.yaml (it only ever held the RF proxy). Kept so configs
+# that still include this path keep building; switch them to rf_proxy.yaml.
+packages:
+  rf_proxy: !include rf_proxy.yaml

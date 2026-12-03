@@ -1,0 +1,12 @@
+# Exposes the 433 MHz receiver and transmitter to Home Assistant as
+# radio_frequency entities (learn and send codes from HA).
+radio_frequency:
+  - platform: ir_rf_proxy
+    name: "RF Proxy Transmitter"
+    frequency: 433.92MHz
+    remote_transmitter_id: RF_TX
+
+  - platform: ir_rf_proxy
+    name: "RF Proxy Receiver"
+    frequency: 433.92MHz
+    remote_receiver_id: RF_RX

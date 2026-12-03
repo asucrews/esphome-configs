@@ -18,6 +18,11 @@ Last updated: 2026-01-22
 - Disable WiFi power save mode by default.
 - Disable identity package reference in everything_presence_lite device config.
 - Mark SHTCx offset numbers as config entities and fix filter indentation.
+- esp360_remote: WiFi light power save, WARN logging and a hidden Factory Reset button, set in the device config so other devices are unchanged.
+- esp360_remote RF receiver: drop on-device code dumps and the unused `rf_code_received_test` event; tolerance 25%, filter 100 us; pull-up configurable.
+- SHTCx: add `calibrate_temperature` / `calibrate_humidity` API actions for per-device offsets.
+- Rename `infrared_proxy.yaml` to `rf_proxy.yaml` (old path kept as an alias) and remove commented-out leftovers.
+- Remove the duplicate API encryption block from `api_services/remote_tx.yaml`.
 
 ## 2026-01-22
 ### Added

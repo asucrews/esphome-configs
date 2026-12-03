@@ -66,9 +66,10 @@ Optional:
 - `packages/i2c_bus_a.yaml` - I2C bus definition.
 - `packages/status_led.yaml` - status LED output/light.
 - `packages/sensors/bh1750_0x23.yaml` - BH1750 lux.
-- `packages/sensors/shtcx_0x70.yaml` - SHTCx temperature/humidity with adjustable offsets.
+- `packages/sensors/shtcx_0x70.yaml` - SHTCx temperature/humidity with adjustable offsets and `calibrate_temperature` / `calibrate_humidity` actions.
 - `packages/esp360_remote_tx.yaml` - RF/IR transmitter pins.
-- `packages/esp360_remote_rx.yaml` - RF receiver (IR example commented).
+- `packages/esp360_remote_rx.yaml` - 433 MHz receiver feeding the RF proxy (optional pull-up via `rf_rx_pullup`).
+- `packages/rf_proxy.yaml` - RF proxy transmitter/receiver entities (`infrared_proxy.yaml` is a compatibility alias).
 - `packages/api_services/remote_tx.yaml` - API services to send RF/IR.
 
 ## Device configs
@@ -102,7 +103,6 @@ Set these in your device YAML (or in a shared file you include).
 | `rf_tx_pin` | `packages/esp360_remote_tx.yaml` | RF TX GPIO. |
 | `ir_tx_pin` | `packages/esp360_remote_tx.yaml` | IR TX GPIO. |
 | `rf_rx_pin` | `packages/esp360_remote_rx.yaml` | RF RX GPIO. |
-| `ir_rx_pin` | `packages/esp360_remote_rx.yaml` | IR RX GPIO (commented example). |
 
 ## Secrets required
 Define these in ESPHome `secrets.yaml` for the common networking pieces (secrets

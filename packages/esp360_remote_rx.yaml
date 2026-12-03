@@ -1,59 +1,24 @@
+substitutions:
+  # Set "false" if the receiver module drives the line itself and doesn't
+  # need the pull-up.
+  rf_rx_pullup: "true"
+
+# 433 MHz receiver. It feeds the RF proxy (packages/rf_proxy.yaml), which is
+# how codes get learned in Home Assistant, so it doesn't decode or log codes on
+# the device. For bench debugging, add "dump: [rc_switch, raw]" and raise the
+# logger level to DEBUG.
 remote_receiver:
   - id: RF_RX
     pin:
       number: ${rf_rx_pin}
       inverted: false
-      mode: INPUT_PULLUP  # try if signal looks noisy/floating
-    dump:
-      - rc_switch
-      - raw              # add this while testing
-    tolerance: 60%
-    filter: 50us
+      mode:
+        input: true
+        pullup: ${rf_rx_pullup}
+    dump: []
+    tolerance: 25%
+    # Ignore pulses shorter than 100 us; 433 MHz remotes use ~300 us and up,
+    # anything shorter is noise.
+    filter: 100us
     idle: 10ms
     buffer_size: 10kb
-    on_rc_switch:
-      - homeassistant.event:
-          event: esphome.rf_code_received_test
-          data:
-            protocol: !lambda 'return x.protocol;'
-            code: !lambda 'return x.code;' 
-  # - id: IR_RX
-  #   pin:
-  #     number: ${ir_rx_pin}
-  #     inverted: true
-  #     mode:
-  #       input: true
-  #       pullup: true
-  #   dump: raw
-  #   on_raw:
-  #     - homeassistant.event:
-  #         event: esphome.ir_raw_code_received
-  #         data:
-  #           code: !lambda |-
-  #             // Copy then reverse so we don't mutate a const reference
-  #             auto v = x;
-  #             std::reverse(v.begin(), v.end());
-  #             std::string out = "[";
-  #             for (size_t i = 0; i < v.size(); i++) {
-  #               out += std::to_string(v[i]);
-  #               if (i + 1 < v.size()) out += ", ";
-  #             }
-  #             out += "]";
-  #             return out;
-  #   on_pronto:
-  #     - homeassistant.event:
-  #         event: esphome.ir_pronto_code_received
-  #         data:
-  #           code: !lambda 'return x.data;'
-  #   on_lg:
-  #     - homeassistant.event:
-  #         event: esphome.ir_lg_code_received
-  #         data:
-  #           data: !lambda 'return x.data;'
-  #           nbits: !lambda 'return x.nbits;'
-  #   on_panasonic:
-  #     - homeassistant.event:
-  #         event: esphome.ir_panasonic_code_received
-  #         data:
-  #           address: !lambda 'return x.address;'
-  #           command: !lambda 'return x.command;'

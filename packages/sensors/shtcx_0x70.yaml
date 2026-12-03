@@ -1,9 +1,15 @@
+substitutions:
+  # Unit of the "actual" value passed to calibrate_temperature: F or C.
+  temperature_calibration_unit: "F"
+
 sensor:
   - platform: shtcx
+    id: shtc
     address: 0x70
     update_interval: 60s
     temperature:
       name: "Temperature"
+      id: shtc_temperature
       filters:
         - median:
             window_size: 5
@@ -11,6 +17,7 @@ sensor:
         - lambda: return x + id(temp_offset).state;
     humidity:
       name: "Humidity"
+      id: shtc_humidity
       filters:
         - median:
             window_size: 5
@@ -20,6 +27,40 @@ sensor:
             if (result > 100) return 100; // Cap it so you don't get 105%
             if (result < 0) return 0;     // Cap it so you don't get -5%
             return result;
+
+# Each unit self-heats differently, so set the offsets per device from a
+# trusted room reading instead of sharing one number:
+#   action: esphome.<device>_calibrate_temperature   data: {actual: 77.9}
+#   action: esphome.<device>_calibrate_humidity      data: {actual: 45}
+api:
+  services:
+    - service: calibrate_temperature
+      variables:
+        actual: float
+      then:
+        - lambda: |-
+            float c = actual;
+            if (std::string("${temperature_calibration_unit}") == "F")
+              c = (actual - 32.0f) * 5.0f / 9.0f;
+            float cur = id(shtc_temperature).state;
+            if (std::isnan(cur)) return;
+            float raw = cur - id(temp_offset).state;
+            auto call = id(temp_offset).make_call();
+            call.set_value(roundf((c - raw) * 10.0f) / 10.0f);
+            call.perform();
+        - component.update: shtc
+    - service: calibrate_humidity
+      variables:
+        actual: float
+      then:
+        - lambda: |-
+            float cur = id(shtc_humidity).state;
+            if (std::isnan(cur)) return;
+            float raw = cur - id(hum_offset).state;
+            auto call = id(hum_offset).make_call();
+            call.set_value(roundf(actual - raw));
+            call.perform();
+        - component.update: shtc
 
 number:
   - platform: template
@@ -34,7 +75,7 @@ number:
     mode: box  # Or 'slider'
     optimistic: true
     restore_value: true
-    initial_value: -8.7  # Start with your current known offset
+    initial_value: -8.7  # Default for a new device; calibrate each one
   - platform: template
     name: "Humidity Offset"
     id: hum_offset

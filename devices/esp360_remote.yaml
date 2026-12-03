@@ -12,8 +12,23 @@ packages:
   shtcx: github://asucrews/esphome-configs/packages/sensors/shtcx_0x70.yaml@main
   esp360_remote_rx: github://asucrews/esphome-configs/packages/esp360_remote_rx.yaml@main
   esp360_remote_tx: github://asucrews/esphome-configs/packages/esp360_remote_tx.yaml@main
-  infrared_proxy: github://asucrews/esphome-configs/packages/infrared_proxy.yaml@main
+  rf_proxy: github://asucrews/esphome-configs/packages/rf_proxy.yaml@main
   status_led: github://asucrews/esphome-configs/packages/status_led.yaml@main
   time: github://asucrews/esphome-configs/packages/time.yaml@main
 
+# Device-specific tuning; the shared packages above stay unchanged for the
+# other devices.
 
+# Let WiFi and the active Bluetooth proxy share the radio instead of keeping
+# WiFi awake 100%; cuts heat, which also skews the SHTC3 reading.
+wifi:
+  power_save_mode: LIGHT
+
+# DEBUG formatting on every loop costs CPU and heat. Raise when debugging.
+logger:
+  level: WARN
+
+# Keep Factory Reset off the Home Assistant dashboard; one stray tap wipes it.
+button:
+  - id: !extend Reset
+    internal: true

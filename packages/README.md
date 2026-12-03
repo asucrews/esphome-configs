@@ -43,12 +43,13 @@ Connectivity:
 Sensors:
 - `packages/i2c_bus_a.yaml` - I2C bus definition.
 - `packages/sensors/bh1750_0x23.yaml` - BH1750 lux.
-- `packages/sensors/shtcx_0x70.yaml` - SHTCx temperature/humidity with adjustable offsets.
+- `packages/sensors/shtcx_0x70.yaml` - SHTCx temperature/humidity with adjustable offsets and `calibrate_temperature` / `calibrate_humidity` actions.
 
 Indicators:
 - `packages/status_led.yaml` - status LED output/light.
 
 Remotes:
 - `packages/esp360_remote_tx.yaml` - RF/IR transmitter pins.
-- `packages/esp360_remote_rx.yaml` - RF receiver (IR example commented).
+- `packages/esp360_remote_rx.yaml` - 433 MHz receiver feeding the RF proxy (optional pull-up via `rf_rx_pullup`).
+- `packages/rf_proxy.yaml` - RF proxy transmitter/receiver entities (`infrared_proxy.yaml` is a compatibility alias).
 - `packages/api_services/remote_tx.yaml` - API services to send RF/IR.

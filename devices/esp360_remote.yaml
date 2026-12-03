@@ -13,6 +13,7 @@ packages:
   esp360_remote_rx: !include ../packages/esp360_remote_rx.yaml
   esp360_remote_tx: !include ../packages/esp360_remote_tx.yaml
   rf_proxy: !include ../packages/rf_proxy.yaml
+  ir_proxy: !include ../packages/ir_proxy.yaml
   status_led: !include ../packages/status_led.yaml
   time: !include ../packages/time.yaml
 
@@ -32,3 +33,8 @@ logger:
 button:
   - id: !extend Reset
     internal: true
+
+# Show uptime so unexpected reboots are visible in Home Assistant.
+sensor:
+  - id: !extend uptime_sensor
+    internal: false

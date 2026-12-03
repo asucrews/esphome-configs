@@ -64,13 +64,14 @@ Optional:
 - `packages/ble_tracker.yaml` - iBeacon config.
 - `packages/api_ble_tracker.yaml` - API hooks to start/stop scans.
 - `packages/i2c_bus_a.yaml` - I2C bus definition.
-- `packages/status_led.yaml` - status LED output/light.
+- `packages/status_led.yaml` - status LED light that blinks on errors.
 - `packages/sensors/bh1750_0x23.yaml` - BH1750 lux.
 - `packages/sensors/shtcx_0x70.yaml` - SHTCx temperature/humidity with adjustable offsets and `calibrate_temperature` / `calibrate_humidity` actions.
 - `packages/esp360_remote_tx.yaml` - RF/IR transmitter pins.
-- `packages/esp360_remote_rx.yaml` - 433 MHz receiver feeding the RF proxy (optional pull-up via `rf_rx_pullup`).
+- `packages/esp360_remote_rx.yaml` - 433 MHz and IR receivers feeding the RF/IR proxies (optional RF pull-up via `rf_rx_pullup`).
+- `packages/ir_proxy.yaml` - IR proxy transmitter/receiver entities for learning and sending IR codes from Home Assistant.
 - `packages/rf_proxy.yaml` - RF proxy transmitter/receiver entities (`infrared_proxy.yaml` is a compatibility alias).
-- `packages/api_services/remote_tx.yaml` - API services to send RF/IR.
+- `packages/api_services/remote_tx.yaml` - `send_rf_raw` API action.
 
 ## Device configs
 - `devices/template.yaml` - starter template for new devices.
@@ -103,6 +104,7 @@ Set these in your device YAML (or in a shared file you include).
 | `rf_tx_pin` | `packages/esp360_remote_tx.yaml` | RF TX GPIO. |
 | `ir_tx_pin` | `packages/esp360_remote_tx.yaml` | IR TX GPIO. |
 | `rf_rx_pin` | `packages/esp360_remote_rx.yaml` | RF RX GPIO. |
+| `ir_rx_pin` | `packages/esp360_remote_rx.yaml` | IR RX GPIO. |
 
 ## Secrets required
 Define these in ESPHome `secrets.yaml` for the common networking pieces (secrets
@@ -118,7 +120,7 @@ are not stored in this repo):
 
 ## Notes
 - BLE proxy packages start scans when an API client connects and stop when all clients disconnect.
-- Remote TX exposes API services for raw RF/IR transmission.
+- Remote TX exposes the `send_rf_raw` API action; IR goes through the IR proxy entities.
 
 ## Add a new board or package
 

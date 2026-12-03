@@ -22,3 +22,16 @@ remote_receiver:
     filter: 100us
     idle: 10ms
     buffer_size: 10kb
+
+  # IR receiver (38 kHz demodulating module, active low). Feeds the IR proxy
+  # (packages/ir_proxy.yaml) so remotes can be learned from Home Assistant.
+  - id: IR_RX
+    pin:
+      number: ${ir_rx_pin}
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    dump: []
+    tolerance: 25%
+    idle: 10ms

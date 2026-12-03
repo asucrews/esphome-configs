@@ -23,6 +23,11 @@ Last updated: 2026-01-22
 - SHTCx: add `calibrate_temperature` / `calibrate_humidity` API actions for per-device offsets.
 - Rename `infrared_proxy.yaml` to `rf_proxy.yaml` (old path kept as an alias) and remove commented-out leftovers.
 - Remove the duplicate API encryption block from `api_services/remote_tx.yaml`.
+- esp360_remote: IR receiver and IR proxy entities (learn/send IR from Home Assistant).
+- Status LED package uses the status_led light (blinks on warnings/errors).
+- esp360_remote shows Uptime in Home Assistant.
+- WiFi info text sensors are diagnostic entities.
+- Remove unused `send_ir_raw` and `send_rf_rc_switch_raw` API actions.
 - esp360_remote device: include packages with relative `!include` so they follow the caller's `ref` and `refresh`.
 
 ## 2026-01-22

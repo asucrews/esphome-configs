@@ -19,6 +19,8 @@ packages:
 
 | File | Purpose | Notes |
 | --- | --- | --- |
+| `devices/car_tag.yaml` | Powered car iBeacon + API presence | XIAO ESP32-S3; host supplies name, friendly_name, wifi_ip_address and ble_beacon_uuid/major/minor. Uses existing api_encryption_key, ota_password, wifi_ssid and wifi_password secrets. |
+| `devices/ble_tracker_s3.yaml` | BLE tracker | ESP32-S3; passive 300/320 ms scanning and active proxy. |
 | `devices/template.yaml` | Starter template | Copy and edit for new devices. |
 | `devices/ratgdo-v25i.yaml` | Garage opener (ratgdo v2.5i) | Uses upstream ratgdo config. |
 | `devices/everything_presence_lite.yaml` | Room presence sensor | Uses upstream EPL config + `wifi_epl`. |

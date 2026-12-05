@@ -1,0 +1,20 @@
+# Include once per car with car_name, car_id and car_uuid package vars.
+binary_sensor:
+  - platform: ble_presence
+    ibeacon_uuid: ${car_uuid}
+    name: "${car_name} Car Tag iBeacon"
+    id: ${car_id}
+    timeout: 15s
+
+sensor:
+  - platform: ble_rssi
+    ibeacon_uuid: ${car_uuid}
+    name: "${car_name} Car Tag RSSI"
+    # Retain the last numeric value when the beacon disappears. HA uses this
+    # value at tag loss; a timeout-to-NaN would discard the parking evidence.
+    filters:
+      - throttle: 1s
+      - median:
+          window_size: 3
+          send_every: 1
+          send_first_at: 1

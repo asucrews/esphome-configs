@@ -1,0 +1,101 @@
+packages:
+  board: github://asucrews/esphome-configs/boards/idf/esp32_s3_seeed_xiao.yaml@main
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  project:
+    name: custom.ESPCarTracker
+    version: "2.1"
+  on_boot:
+    then:
+      - lambda: |-
+          id(boot_count_global)++;
+          id(boot_count).publish_state(id(boot_count_global));
+
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  use_address: ${wifi_ip_address}
+  fast_connect: true
+  power_save_mode: none
+  reboot_timeout: 0s
+
+safe_mode:
+# Only reset-reason diagnostics; no periodic debug sensors.
+debug:
+  update_interval: never
+
+globals:
+  - id: boot_count_global
+    type: int
+    restore_value: yes
+    initial_value: "0"
+
+esp32_ble:
+esp32_ble_beacon:
+  type: iBeacon
+  uuid: ${ble_beacon_uuid}
+  major: ${ble_beacon_major}
+  minor: ${ble_beacon_minor}
+  tx_power: 9dBm
+  min_interval: 50ms
+  max_interval: 50ms
+
+binary_sensor:
+  - platform: status
+    name: "Node Status"
+    publish_initial_state: true
+
+button:
+  - platform: restart
+    name: "Restart"
+  - platform: safe_mode
+    name: "Safe Mode"
+
+sensor:
+  - platform: uptime
+    name: "Uptime"
+    internal: false
+    disabled_by_default: false
+    entity_category: diagnostic
+  - platform: wifi_signal
+    name: "WiFi Signal dB"
+    id: wifi_signal_db
+    update_interval: 60s
+    entity_category: diagnostic
+  - platform: internal_temperature
+    name: "ESP32 Internal Temperature"
+    update_interval: 120s
+    entity_category: diagnostic
+  - platform: template
+    name: "Boot Count"
+    id: boot_count
+    update_interval: never
+    entity_category: diagnostic
+
+text_sensor:
+  - platform: version
+    name: "ESPHome Version"
+    hide_timestamp: true
+    entity_category: diagnostic
+  - platform: wifi_info
+    ip_address:
+      name: "ESP IP Address"
+  - platform: debug
+    reset_reason:
+      name: "Reset Reason"
+      entity_category: diagnostic
+
+time:
+  - platform: homeassistant
+    id: homeassistant_time

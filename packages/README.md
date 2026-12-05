@@ -35,6 +35,8 @@ Core:
 - `packages/time.yaml` - SNTP time sync.
 
 Connectivity:
+- `packages/ble_tracker_s3.yaml` - passive 300/320 ms S3 scanning with active proxy.
+- `packages/car_tag_presence.yaml` - reusable car presence (15s timeout) and filtered RSSI; pass `car_name`, `car_id`, `car_uuid` via remote `files: [{path: packages/car_tag_presence.yaml, vars: {...}}]`. Include once per car; UUIDs belong in host files.
 - `packages/ble.yaml` - BLE stack base.
 - `packages/ble_proxy.yaml` - active BLE proxy with scan control.
 - `packages/ble_tracker.yaml` - iBeacon config.

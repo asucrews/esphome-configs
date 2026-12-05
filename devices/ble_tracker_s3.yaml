@@ -10,3 +10,9 @@ packages:
   ble_proxy: github://asucrews/esphome-configs/packages/ble_proxy.yaml@main
   ble_tracker: github://asucrews/esphome-configs/packages/ble_tracker_s3.yaml@main
   ble_beacon: github://asucrews/esphome-configs/packages/ble_beacon.yaml@main
+
+# Model shown in Home Assistant (manufacturer "custom", model "ESPBLETracker").
+esphome:
+  project:
+    name: custom.ESPBLETracker
+    version: "1.0"

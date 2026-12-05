@@ -17,6 +17,12 @@ packages:
   status_led: !include ../packages/status_led.yaml
   time: !include ../packages/time.yaml
 
+# Model shown in Home Assistant (manufacturer "custom", model "ESPRemote").
+esphome:
+  project:
+    name: custom.ESPRemote
+    version: "1.0"
+
 # Device-specific tuning; the shared packages above stay unchanged for the
 # other devices.
 

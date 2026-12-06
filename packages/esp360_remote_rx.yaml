@@ -5,9 +5,9 @@ substitutions:
 
 # 433 MHz receiver. Feeds the RF proxy (packages/rf_proxy.yaml) and emits
 # `esphome.rf_code_received` events to Home Assistant for decoded RC-Switch
-# frames (dropping repeats within 500 ms), without logging codes on the device.
-# For bench debugging, add "dump: [rc_switch, raw]" and raise the logger level
-# to DEBUG.
+# frames (> 24 bits, dropping per-code repeats within 1500 ms), without
+# logging codes on the device. For bench debugging, add "dump: [rc_switch, raw]"
+# and raise the logger level to DEBUG.
 remote_receiver:
   - id: RF_RX
     pin:
@@ -29,20 +29,45 @@ remote_receiver:
       - if:
           condition:
             lambda: |-
-              // Drop repeat frames within 500 ms of the previous frame of the same code;
-              // refresh last_seen on every frame so a held button doesn't re-fire.
-              static uint64_t last_code = 0;
-              static uint8_t last_protocol = 0;
-              static uint32_t last_seen = 0;
-              static bool seen = false;
+              // Short decodes (<= 24 bits) are noise; real remote frames are longer.
+              if (x.code <= 0xFFFFFFULL) {
+                return false;
+              }
+              // Track the last 4 codes (protocol-independent) with a 1500 ms window:
+              // bit-error frames or protocol shifts within a press must not reset
+              // dedup for the real code, and gaps within one press can exceed 1 s.
+              struct SeenCode {
+                uint64_t code;
+                uint32_t last_seen;
+                bool used;
+              };
+              static SeenCode table[4] = {};
               const uint32_t now = millis();
-              const bool repeat = seen && x.code == last_code && x.protocol == last_protocol
-                                  && (now - last_seen) < 500;
-              last_code = x.code;
-              last_protocol = x.protocol;
-              last_seen = now;
-              seen = true;
-              return !repeat;
+              size_t target = 0;
+              uint32_t oldest_age = 0;
+              bool found_free = false;
+              for (size_t i = 0; i < 4; i++) {
+                if (table[i].used && table[i].code == x.code) {
+                  // Unsigned subtraction stays wraparound-safe across millis() rollover.
+                  const bool repeat = (now - table[i].last_seen) < 1500U;
+                  table[i].last_seen = now;
+                  return !repeat;
+                }
+                if (!table[i].used) {
+                  if (!found_free) {
+                    target = i;
+                    found_free = true;
+                  }
+                } else if (!found_free) {
+                  const uint32_t age = now - table[i].last_seen;
+                  if (i == 0 || age > oldest_age) {
+                    oldest_age = age;
+                    target = i;
+                  }
+                }
+              }
+              table[target] = {x.code, now, true};
+              return true;
           then:
             - homeassistant.event:
                 event: esphome.rf_code_received

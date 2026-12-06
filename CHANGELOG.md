@@ -29,6 +29,7 @@ Last updated: 2026-01-22
 - WiFi info text sensors are diagnostic entities.
 - Remove unused `send_ir_raw` and `send_rf_rc_switch_raw` API actions.
 - esp360_remote device: include packages with relative `!include` so they follow the caller's `ref` and `refresh`.
+- ble_tracker_s3: remove `ble_beacon` from `devices/ble_tracker_s3.yaml` and drop the duplicate `bluetooth_proxy` block from `packages/ble_tracker_s3.yaml` (proxy stays in `packages/ble_proxy.yaml`).
 
 ## 2026-01-22
 ### Added

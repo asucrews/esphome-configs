@@ -62,6 +62,7 @@ Optional:
 - `packages/ble.yaml` - BLE stack base.
 - `packages/ble_proxy.yaml` - active BLE proxy with scan control.
 - `packages/ble_tracker.yaml` - iBeacon config.
+- `packages/ble_tracker_s3.yaml` - passive 300/320 ms S3 scanning (pair with `packages/ble_proxy.yaml`).
 - `packages/api_ble_tracker.yaml` - API hooks to start/stop scans.
 - `packages/i2c_bus_a.yaml` - I2C bus definition.
 - `packages/status_led.yaml` - status LED light that blinks on errors.
@@ -78,6 +79,7 @@ Optional:
 - `devices/ratgdo-v25i.yaml` - ratgdo v2.5i.
 - `devices/everything_presence_lite.yaml` - Everything Presence Lite (upstream config + `wifi_epl`).
 - `devices/esp360_remote.yaml` - ESP360 remote hub (RF/IR).
+- `devices/ble_tracker_s3.yaml` - BLE proxy on ESP32-S3 (passive 300/320 ms scanning, no iBeacon).
 - `devices/ble_tracker_c3.yaml` - BLE tracker on ESP32-C3.
 - `devices/ble_tracker_c6.yaml` - BLE tracker on ESP32-C6.
 

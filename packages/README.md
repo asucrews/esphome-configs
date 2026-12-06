@@ -52,7 +52,7 @@ Indicators:
 
 Remotes:
 - `packages/esp360_remote_tx.yaml` - 433 MHz RF transmitter pin.
-- `packages/esp360_remote_rx.yaml` - 433 MHz RF receiver feeding the RF proxy (optional RF pull-up via `rf_rx_pullup`).
+- `packages/esp360_remote_rx.yaml` - 433 MHz RF receiver feeding the RF proxy and firing `esphome.rf_code_received` events on decoded RC-Switch frames (optional RF pull-up via `rf_rx_pullup`).
 - `packages/esp360_remote_ir.yaml` - optional IR receiver/transmitter and IR proxy entities for learning and sending IR codes from Home Assistant.
 - `packages/rf_proxy.yaml` - RF proxy transmitter/receiver entities (`infrared_proxy.yaml` is a compatibility alias).
 - `packages/api_services/remote_tx.yaml` - `send_rf_raw` API action.

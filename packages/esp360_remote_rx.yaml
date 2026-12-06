@@ -3,10 +3,11 @@ substitutions:
   # need the pull-up.
   rf_rx_pullup: "true"
 
-# 433 MHz receiver. It feeds the RF proxy (packages/rf_proxy.yaml), which is
-# how codes get learned in Home Assistant, so it doesn't decode or log codes on
-# the device. For bench debugging, add "dump: [rc_switch, raw]" and raise the
-# logger level to DEBUG.
+# 433 MHz receiver. Feeds the RF proxy (packages/rf_proxy.yaml) and emits
+# `esphome.rf_code_received` events to Home Assistant for decoded RC-Switch
+# frames (dropping repeats within 500 ms), without logging codes on the device.
+# For bench debugging, add "dump: [rc_switch, raw]" and raise the logger level
+# to DEBUG.
 remote_receiver:
   - id: RF_RX
     pin:
@@ -22,3 +23,28 @@ remote_receiver:
     filter: 100us
     idle: 10ms
     buffer_size: 10kb
+    on_rc_switch:
+      - if:
+          condition:
+            lambda: |-
+              // Drop repeat frames within 500 ms of the previous frame of the same code;
+              // refresh last_seen on every frame so a held button doesn't re-fire.
+              static uint64_t last_code = 0;
+              static uint8_t last_protocol = 0;
+              static uint32_t last_seen = 0;
+              static bool seen = false;
+              const uint32_t now = millis();
+              const bool repeat = seen && x.code == last_code && x.protocol == last_protocol
+                                  && (now - last_seen) < 500;
+              last_code = x.code;
+              last_protocol = x.protocol;
+              last_seen = now;
+              seen = true;
+              return !repeat;
+          then:
+            - homeassistant.event:
+                event: esphome.rf_code_received
+                data:
+                  protocol: !lambda 'return x.protocol;'
+                  code: !lambda 'return x.code;'
+                  remote: "${device_name}"

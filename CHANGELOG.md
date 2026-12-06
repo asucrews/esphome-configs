@@ -30,6 +30,7 @@ Last updated: 2026-01-22
 - Remove unused `send_ir_raw` and `send_rf_rc_switch_raw` API actions.
 - esp360_remote device: include packages with relative `!include` so they follow the caller's `ref` and `refresh`.
 - ble_tracker_s3: remove `ble_beacon` from `devices/ble_tracker_s3.yaml` and drop the duplicate `bluetooth_proxy` block from `packages/ble_tracker_s3.yaml` (proxy stays in `packages/ble_proxy.yaml`).
+- esp360_remote: move `IR_RX`, `IR_TX`, and the IR proxy entities into optional `packages/esp360_remote_ir.yaml` (replacing `packages/ir_proxy.yaml`) and omit it from `devices/esp360_remote.yaml`; `esp360_remote_rx` and `esp360_remote_tx` keep only RF.
 
 ## 2026-01-22
 ### Added

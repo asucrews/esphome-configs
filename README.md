@@ -68,9 +68,9 @@ Optional:
 - `packages/status_led.yaml` - status LED light that blinks on errors.
 - `packages/sensors/bh1750_0x23.yaml` - BH1750 lux.
 - `packages/sensors/shtcx_0x70.yaml` - SHTCx temperature/humidity with adjustable offsets and `calibrate_temperature` / `calibrate_humidity` actions.
-- `packages/esp360_remote_tx.yaml` - RF/IR transmitter pins.
-- `packages/esp360_remote_rx.yaml` - 433 MHz and IR receivers feeding the RF/IR proxies (optional RF pull-up via `rf_rx_pullup`).
-- `packages/ir_proxy.yaml` - IR proxy transmitter/receiver entities for learning and sending IR codes from Home Assistant.
+- `packages/esp360_remote_tx.yaml` - 433 MHz RF transmitter pin.
+- `packages/esp360_remote_rx.yaml` - 433 MHz RF receiver feeding the RF proxy (optional RF pull-up via `rf_rx_pullup`).
+- `packages/esp360_remote_ir.yaml` - optional IR receiver/transmitter and IR proxy entities for learning and sending IR codes from Home Assistant.
 - `packages/rf_proxy.yaml` - RF proxy transmitter/receiver entities (`infrared_proxy.yaml` is a compatibility alias).
 - `packages/api_services/remote_tx.yaml` - `send_rf_raw` API action.
 
@@ -78,7 +78,7 @@ Optional:
 - `devices/template.yaml` - starter template for new devices.
 - `devices/ratgdo-v25i.yaml` - ratgdo v2.5i.
 - `devices/everything_presence_lite.yaml` - Everything Presence Lite (upstream config + `wifi_epl`).
-- `devices/esp360_remote.yaml` - ESP360 remote hub (RF/IR).
+- `devices/esp360_remote.yaml` - ESP360 remote hub (RF; IR optional via `packages/esp360_remote_ir.yaml`).
 - `devices/ble_tracker_s3.yaml` - BLE proxy on ESP32-S3 (passive 300/320 ms scanning, no iBeacon).
 - `devices/ble_tracker_c3.yaml` - BLE tracker on ESP32-C3.
 - `devices/ble_tracker_c6.yaml` - BLE tracker on ESP32-C6.
@@ -104,9 +104,9 @@ Set these in your device YAML (or in a shared file you include).
 | `ble_major` | `packages/ble_tracker.yaml` | BLE beacon major. |
 | `ble_minor` | `packages/ble_tracker.yaml` | BLE beacon minor. |
 | `rf_tx_pin` | `packages/esp360_remote_tx.yaml` | RF TX GPIO. |
-| `ir_tx_pin` | `packages/esp360_remote_tx.yaml` | IR TX GPIO. |
+| `ir_tx_pin` | `packages/esp360_remote_ir.yaml` (optional) | IR TX GPIO. |
 | `rf_rx_pin` | `packages/esp360_remote_rx.yaml` | RF RX GPIO. |
-| `ir_rx_pin` | `packages/esp360_remote_rx.yaml` | IR RX GPIO. |
+| `ir_rx_pin` | `packages/esp360_remote_ir.yaml` (optional) | IR RX GPIO. |
 
 ## Secrets required
 Define these in ESPHome `secrets.yaml` for the common networking pieces (secrets
@@ -122,7 +122,7 @@ are not stored in this repo):
 
 ## Notes
 - BLE proxy packages start scans when an API client connects and stop when all clients disconnect.
-- Remote TX exposes the `send_rf_raw` API action; IR goes through the IR proxy entities.
+- Remote TX exposes the `send_rf_raw` API action; IR is disabled by default and lives in the optional `packages/esp360_remote_ir.yaml` package.
 
 ## Add a new board or package
 

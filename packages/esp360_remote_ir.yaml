@@ -1,0 +1,31 @@
+# IR receiver/transmitter + IR proxy entities (learn and send IR codes from
+# Home Assistant). Optional: include this package in a device file to enable IR.
+remote_receiver:
+  # IR receiver (38 kHz demodulating module, active low). Feeds the IR proxy
+  # below so remotes can be learned from Home Assistant.
+  - id: IR_RX
+    pin:
+      number: ${ir_rx_pin}
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    dump: []
+    tolerance: 25%
+    idle: 10ms
+
+remote_transmitter:
+  - id: IR_TX
+    pin: ${ir_tx_pin}
+    carrier_duty_percent: 50%
+    non_blocking: true
+
+infrared:
+  - platform: ir_rf_proxy
+    name: "IR Proxy Transmitter"
+    remote_transmitter_id: IR_TX
+
+  - platform: ir_rf_proxy
+    name: "IR Proxy Receiver"
+    receiver_frequency: 38kHz
+    remote_receiver_id: IR_RX

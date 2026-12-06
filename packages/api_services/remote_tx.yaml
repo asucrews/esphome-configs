@@ -1,5 +1,5 @@
-# The encryption key comes from packages/api.yaml. IR codes are sent through
-# the IR proxy entities (packages/ir_proxy.yaml).
+# The encryption key comes from packages/api.yaml. IR is in the optional IR
+# package (packages/esp360_remote_ir.yaml).
 api:
   services:
     - service: send_rf_raw

@@ -13,7 +13,7 @@ packages:
   esp360_remote_rx: !include ../packages/esp360_remote_rx.yaml
   esp360_remote_tx: !include ../packages/esp360_remote_tx.yaml
   rf_proxy: !include ../packages/rf_proxy.yaml
-  ir_proxy: !include ../packages/ir_proxy.yaml
+  # IR is off; to re-enable, add: esp360_remote_ir: !include ../packages/esp360_remote_ir.yaml
   status_led: !include ../packages/status_led.yaml
   time: !include ../packages/time.yaml
 

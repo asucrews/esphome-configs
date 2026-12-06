@@ -51,8 +51,8 @@ Indicators:
 - `packages/status_led.yaml` - status LED light that blinks on errors.
 
 Remotes:
-- `packages/esp360_remote_tx.yaml` - RF/IR transmitter pins.
-- `packages/esp360_remote_rx.yaml` - 433 MHz and IR receivers feeding the RF/IR proxies (optional RF pull-up via `rf_rx_pullup`).
-- `packages/ir_proxy.yaml` - IR proxy transmitter/receiver entities for learning and sending IR codes from Home Assistant.
+- `packages/esp360_remote_tx.yaml` - 433 MHz RF transmitter pin.
+- `packages/esp360_remote_rx.yaml` - 433 MHz RF receiver feeding the RF proxy (optional RF pull-up via `rf_rx_pullup`).
+- `packages/esp360_remote_ir.yaml` - optional IR receiver/transmitter and IR proxy entities for learning and sending IR codes from Home Assistant.
 - `packages/rf_proxy.yaml` - RF proxy transmitter/receiver entities (`infrared_proxy.yaml` is a compatibility alias).
 - `packages/api_services/remote_tx.yaml` - `send_rf_raw` API action.

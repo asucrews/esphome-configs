@@ -32,6 +32,7 @@ Last updated: 2026-01-22
 - ble_tracker_s3: remove `ble_beacon` from `devices/ble_tracker_s3.yaml` and drop the duplicate `bluetooth_proxy` block from `packages/ble_tracker_s3.yaml` (proxy stays in `packages/ble_proxy.yaml`).
 - esp360_remote: move `IR_RX`, `IR_TX`, and the IR proxy entities into optional `packages/esp360_remote_ir.yaml` (replacing `packages/ir_proxy.yaml`) and omit it from `devices/esp360_remote.yaml`; `esp360_remote_rx` and `esp360_remote_tx` keep only RF.
 - esp360_remote RF receiver: emit `esphome.rf_code_received` events (`protocol`, `code`, `remote`) on decoded RC-Switch frames, dropping repeats within 500 ms.
+- esp360_remote RF receiver: raise `tolerance` from 25% to 60% so off-nominal RC-Switch frames decode (RF proxy unchanged), and document the Home Assistant "Allow the device to perform Home Assistant actions" option.
 
 ## 2026-01-22
 ### Added

@@ -17,7 +17,9 @@ remote_receiver:
         input: true
         pullup: ${rf_rx_pullup}
     dump: []
-    tolerance: 25%
+    # Remote frames miss rc_switch protocol 4 nominal timings (sync gap ~45%
+    # long), so 25% rejects them; tolerance only affects decoding, not the RF proxy.
+    tolerance: 60%
     # Ignore pulses shorter than 100 us; 433 MHz remotes use ~300 us and up,
     # anything shorter is noise.
     filter: 100us

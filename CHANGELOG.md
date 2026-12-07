@@ -34,6 +34,7 @@ Last updated: 2026-01-22
 - esp360_remote RF receiver: emit `esphome.rf_code_received` events (`protocol`, `code`, `remote`) on decoded RC-Switch frames, dropping repeats within 500 ms.
 - esp360_remote RF receiver: raise `tolerance` from 25% to 60% so off-nominal RC-Switch frames decode (RF proxy unchanged), and document the Home Assistant "Allow the device to perform Home Assistant actions" option.
 - esp360_remote RF receiver: filter out short RC-Switch noise decodes (<= 24 bits) and switch deduplication to a 4-slot per-code table (protocol-independent, 1500 ms window).
+- esp360_remote: switch `esp32_ble_tracker` to passive scanning (`active: false`) in the device config to stop sending BLE scan requests while keeping GATT proxy connections enabled via `bluetooth_proxy` (`active: true`).
 
 ## 2026-01-22
 ### Added

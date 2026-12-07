@@ -31,6 +31,12 @@ esphome:
 wifi:
   power_save_mode: LIGHT
 
+# Passive BLE scanning stops sending BLE scan requests while GATT proxy
+# connections stay enabled via bluetooth_proxy active: true.
+esp32_ble_tracker:
+  scan_parameters:
+    active: false
+
 # DEBUG formatting on every loop costs CPU and heat. Raise when debugging.
 logger:
   level: WARN

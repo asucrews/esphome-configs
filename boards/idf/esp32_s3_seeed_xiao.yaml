@@ -5,20 +5,11 @@ esp32:
   framework:
     type: esp-idf
     sdkconfig_options:
-      # --- PSRAM (8MB) ---
+      # --- PSRAM (8MB OCTAL / OPI, not QUAD; boot init and quad disable are defaults) ---
       CONFIG_SPIRAM: y
-      CONFIG_SPIRAM_SUPPORT: y
-      CONFIG_SPIRAM_BOOT_INIT: y
       CONFIG_SPIRAM_USE_MALLOC: y
-      # --- IMPORTANT: R8 PSRAM is OCTAL / OPI, not QUAD ---
       CONFIG_SPIRAM_MODE_OCT: y
       CONFIG_SPIRAM_SPEED_80M: y
-      # (optional safety) explicitly disable quad
-      CONFIG_SPIRAM_MODE_QUAD: n
-
-      # USB Serial/JTAG console
-      CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG: y
-      CONFIG_ESP_CONSOLE_UART: n
 
       # Keep internal RAM available for Wi-Fi / critical allocations
       CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL: "16384"
@@ -33,6 +24,7 @@ esp32:
       # --- Watchdog (helps avoid false WDT resets on busy nodes) ---
       CONFIG_ESP_TASK_WDT_TIMEOUT_S: "30"
 
+# Console (USB Serial/JTAG) comes from logger.hardware_uart
 logger:
   hardware_uart: USB_SERIAL_JTAG
 

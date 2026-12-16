@@ -41,6 +41,8 @@ Last updated: 2026-01-22
 - Fix invalid `wifi_auth_mode: "WPA2_PSK"` to `"WPA2"` in `devices/template.yaml`, `devices/seeed_xiao_esp32s3_test.yaml`, and `README.md`.
 - Replace `CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ` sdkconfig option with `esp32: cpu_frequency: 160MHZ` in `boards/idf/esp32_c3_devkitc_1.yaml` and `boards/idf/esp32_c6_devkitc_1.yaml`.
 - Remove unused `platformio_options: board_build.flash_mode: dio` from `packages/identity_dio.yaml` (ignored by native ESP-IDF builds).
+- Trim redundant PSRAM (`CONFIG_SPIRAM_SUPPORT`, `CONFIG_SPIRAM_BOOT_INIT`, `CONFIG_SPIRAM_MODE_QUAD`) and console (`CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG`, `CONFIG_ESP_CONSOLE_UART`) sdkconfig options from `boards/idf/esp32_s3_seeed_xiao.yaml` while keeping raw octal 80 MHz PSRAM and `CONFIG_SPIRAM_USE_MALLOC`.
+- Update `README.md` and `packages/README.md` to describe `packages/identity_dio.yaml` as a compatibility alias of `identity.yaml` (flash mode comes from the board).
 
 ## 2026-01-22
 ### Added

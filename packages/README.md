@@ -26,7 +26,7 @@ packages:
 
 Core:
 - `packages/identity.yaml` - node identity.
-- `packages/identity_dio.yaml` - identity with flash mode DIO.
+- `packages/identity_dio.yaml` - compatibility alias of `identity.yaml` (flash mode comes from the board, DIO on these boards).
 - `packages/api.yaml` - encrypted ESPHome API.
 - `packages/ota.yaml` - OTA password.
 - `packages/wifi.yaml` - WiFi + captive portal.

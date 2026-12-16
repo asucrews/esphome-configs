@@ -50,7 +50,7 @@ packages:
 ## Package catalog
 
 Core:
-- `packages/identity.yaml`, `packages/identity_dio.yaml` - node identity (DIO variant forces flash mode).
+- `packages/identity.yaml`, `packages/identity_dio.yaml` - node identity (`identity_dio.yaml` is an alias of `identity.yaml` kept for existing device URLs; flash mode comes from the board, DIO on these boards).
 - `packages/api.yaml` - encrypted ESPHome API.
 - `packages/ota.yaml` - OTA password.
 - `packages/wifi.yaml` - WiFi + captive portal.

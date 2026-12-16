@@ -35,6 +35,7 @@ Last updated: 2026-01-22
 - esp360_remote RF receiver: raise `tolerance` from 25% to 60% so off-nominal RC-Switch frames decode (RF proxy unchanged), and document the Home Assistant "Allow the device to perform Home Assistant actions" option.
 - esp360_remote RF receiver: filter out short RC-Switch noise decodes (<= 24 bits) and switch deduplication to a 4-slot per-code table (protocol-independent, 1500 ms window).
 - esp360_remote: switch `esp32_ble_tracker` to passive scanning (`active: false`) in the device config to stop sending BLE scan requests while keeping GATT proxy connections enabled via `bluetooth_proxy` (`active: true`).
+- Remove the BLE 5.0 sdkconfig option from the C3/C6 board files; ESPHome 2026.12 rejects it with `bluetooth_proxy`.
 
 ## 2026-01-22
 ### Added

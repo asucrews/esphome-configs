@@ -23,7 +23,7 @@ substitutions:
   device_friendly_name: "Living Room Sensor"
   area: "Living Room"
   wifi_ip_address: "192.168.1.50"
-  wifi_auth_mode: "WPA2_PSK"
+  wifi_auth_mode: "WPA2"
   timezone: "America/Chicago"
   ntp_server: "pool.ntp.org"
 

@@ -2,6 +2,7 @@ esp32:
   board: seeed_xiao_esp32c3
   variant: esp32c3
   flash_size: 4MB
+  cpu_frequency: 160MHZ
   framework:
     type: esp-idf
     sdkconfig_options:
@@ -11,7 +12,6 @@ esp32:
       CONFIG_BT_BLE_42_FEATURES_SUPPORTED: y
       CONFIG_OPENTHREAD_ENABLED: n
       CONFIG_ESP_COEX_ENABLED: y
-      CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ: "160"
       CONFIG_ESP_TASK_WDT_TIMEOUT_S: "10"
       CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT: y
 

@@ -33,8 +33,8 @@ sensor:
 #   action: esphome.<device>_calibrate_temperature   data: {actual: 77.9}
 #   action: esphome.<device>_calibrate_humidity      data: {actual: 45}
 api:
-  services:
-    - service: calibrate_temperature
+  actions:
+    - action: calibrate_temperature
       variables:
         actual: float
       then:
@@ -49,7 +49,7 @@ api:
             call.set_value(roundf((c - raw) * 10.0f) / 10.0f);
             call.perform();
         - component.update: shtc
-    - service: calibrate_humidity
+    - action: calibrate_humidity
       variables:
         actual: float
       then:

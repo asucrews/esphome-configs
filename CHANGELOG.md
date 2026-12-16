@@ -44,6 +44,7 @@ Last updated: 2026-01-22
 - Remove unused `platformio_options: board_build.flash_mode: dio` from `packages/identity_dio.yaml` (ignored by native ESP-IDF builds).
 - Trim redundant PSRAM (`CONFIG_SPIRAM_SUPPORT`, `CONFIG_SPIRAM_BOOT_INIT`, `CONFIG_SPIRAM_MODE_QUAD`) and console (`CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG`, `CONFIG_ESP_CONSOLE_UART`) sdkconfig options from `boards/idf/esp32_s3_seeed_xiao.yaml` while keeping raw octal 80 MHz PSRAM and `CONFIG_SPIRAM_USE_MALLOC`.
 - Update `README.md` and `packages/README.md` to describe `packages/identity_dio.yaml` as a compatibility alias of `identity.yaml` (flash mode comes from the board).
+- Rename `esp32_ble` `id` from `ble` to `ble_device` in `packages/ble.yaml` because ESPHome 2026.12's `ble` component reserves the `ble` name.
 
 ## 2026-01-22
 ### Added

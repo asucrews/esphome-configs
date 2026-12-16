@@ -1,8 +1,8 @@
 # The encryption key comes from packages/api.yaml. IR is in the optional IR
 # package (packages/esp360_remote_ir.yaml).
 api:
-  services:
-    - service: send_rf_raw
+  actions:
+    - action: send_rf_raw
       variables:
         command: int[]
       then:

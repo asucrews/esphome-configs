@@ -54,7 +54,7 @@ esp32_ble_beacon:
 binary_sensor:
   - platform: status
     name: "Node Status"
-    publish_initial_state: true
+    trigger_on_initial_state: true
 
 button:
   - platform: restart

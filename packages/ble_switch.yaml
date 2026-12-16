@@ -1,0 +1,9 @@
+# Opt-in runtime Bluetooth switch; include via packages (ble_switch: github://asucrews/esphome-configs/packages/ble_switch.yaml@main or !include ../packages/ble_switch.yaml).
+switch:
+  - platform: ble
+    type: enabled
+    name: "Bluetooth"
+    entity_category: config
+    icon: mdi:bluetooth
+    # Fresh devices boot with Bluetooth ON; user off/on state persists across reboots via preferences.
+    restore_mode: RESTORE_DEFAULT_ON

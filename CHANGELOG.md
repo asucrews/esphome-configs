@@ -9,6 +9,7 @@ Last updated: 2026-01-22
 - Security policy.
 - Weekly GitHub Actions snapshot workflow (tags + releases).
 - Add `ESP Connected Channel` diagnostic sensor (`wifi_info` `channel`) to `packages/common.yaml`.
+- Add opt-in `packages/ble_switch.yaml` (`switch` platform `ble`, `type: enabled`) for toggling Bluetooth at runtime.
 
 ### Changed
 - Link Code of Conduct and Security policy from README and CONTRIBUTING.

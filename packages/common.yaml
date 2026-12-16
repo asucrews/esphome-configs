@@ -52,6 +52,12 @@ sensor:
     update_interval: 120s
     entity_category: diagnostic
 
+  # WiFi channel
+  - platform: wifi_info
+    channel:
+      name: ESP Connected Channel
+      entity_category: diagnostic
+
 text_sensor:
   - platform: version
     name: "ESPHome Version"

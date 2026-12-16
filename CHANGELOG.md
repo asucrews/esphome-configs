@@ -8,6 +8,7 @@ Last updated: 2026-01-22
 - Code of Conduct.
 - Security policy.
 - Weekly GitHub Actions snapshot workflow (tags + releases).
+- Add `ESP Connected Channel` diagnostic sensor (`wifi_info` `channel`) to `packages/common.yaml`.
 
 ### Changed
 - Link Code of Conduct and Security policy from README and CONTRIBUTING.

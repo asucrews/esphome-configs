@@ -26,6 +26,16 @@ esphome:
 # Device-specific tuning; the shared packages above stay unchanged for the
 # other devices.
 
+# Suggested by ESPHome 2026.12 on all 5 ESP360 boards (chip rev >= 3.1,
+# bootloader supports SRAM1); saves IRAM/binary size. Kept here, not in the
+# shared board file, because older chips/bootloaders would not boot.
+esp32:
+  framework:
+    advanced:
+      flash_chip: generic
+      minimum_chip_revision: "3.1"
+      sram1_as_iram: true
+
 # Let WiFi and the active Bluetooth proxy share the radio instead of keeping
 # WiFi awake 100%; cuts heat, which also skews the SHTC3 reading.
 wifi:

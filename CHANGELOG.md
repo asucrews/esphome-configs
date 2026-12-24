@@ -37,6 +37,7 @@ Last updated: 2026-01-22
 - esp360_remote RF receiver: raise `tolerance` from 25% to 60% so off-nominal RC-Switch frames decode (RF proxy unchanged), and document the Home Assistant "Allow the device to perform Home Assistant actions" option.
 - esp360_remote RF receiver: filter out short RC-Switch noise decodes (<= 24 bits) and switch deduplication to a 4-slot per-code table (protocol-independent, 1500 ms window).
 - esp360_remote: switch `esp32_ble_tracker` to passive scanning (`active: false`) in the device config to stop sending BLE scan requests while keeping GATT proxy connections enabled via `bluetooth_proxy` (`active: true`).
+- esp360_remote: set ESP-IDF `advanced` options in the device config (`flash_chip: generic`, `minimum_chip_revision: "3.1"`, `sram1_as_iram: true`) per ESPHome 2026.12 suggestions to save IRAM/binary size.
 - Remove the BLE 5.0 sdkconfig option from the C3/C6 board files; ESPHome 2026.12 rejects it with `bluetooth_proxy`.
 - Rename deprecated `api: services:` / `- service:` keys to `actions:` / `- action:` in `packages/api_services/remote_tx.yaml` and `packages/sensors/shtcx_0x70.yaml` (action names unchanged).
 - Replace deprecated `publish_initial_state` with `trigger_on_initial_state` in `devices/car_tag.yaml`.
